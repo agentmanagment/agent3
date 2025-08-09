@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Error - Offline Mode</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Agent Portal">
+    <style>
+        /* Offline Page Specific Styles */
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232a3a5a' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .offline-container {
+            width: 90%;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            text-align: center;
+            animation: pulse 1.5s infinite alternate ease-in-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: perspective(1000px) rotateX(5deg);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+            100% { box-shadow: 0 20px 70px rgba(255, 0, 0, 0.5); }
+        }
+        
+        .offline-header {
+            background: linear-gradient(135deg, #ff3131, #ff0000);
+            color: white;
+            padding: 30px 20px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        .offline-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            animation: float 3s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .offline-logo::after {
+            content: '';
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            70% { transform: scale(1.1); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        
+        .offline-logo svg {
+            width: 60px;
+            height: 60px;
+            fill: #ff0000;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .offline-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .offline-content {
+            padding: 40px 30px;
+            background: linear-gradient(to bottom, #ffffff, #f5f5f5);
+        }
+        
+        .offline-content p {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 17px;
+            line-height: 1.7;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        .retry-button {
+            background: linear-gradient(135deg, #ff3131, #ff0000);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .retry-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .retry-button:hover::before {
+            left: 100%;
+        }
+        
+        .retry-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 0, 0, 0.4);
+        }
+        
+        .retry-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .offline-header h1 {
+                font-size: 22px;
+            }
+            
+            .offline-logo {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .offline-logo svg {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .offline-content {
+                padding: 30px 20px;
+            }
+            
+            .retry-button {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+        
+        /* Animation for network error visualization */
+        .network-error-anim {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .signal-wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            animation: signal-wave 3s infinite;
+        }
+        
+        .signal-wave:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .signal-wave:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes signal-wave {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 500px;
+                height: 500px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-header">
+            <div class="offline-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                </svg>
+            </div>
+            <h1>Network Connection Error</h1>
+        </div>
+        <div class="offline-content">
+            <p>You are currently offline. Please check your internet connection and try again.</p>
+            <p>Don't worry, you can still access previously loaded content in offline mode.</p>
+            <button class="retry-button" onclick="window.location.reload()">Retry Connection</button>
+        </div>
+    </div>
+
+    <script>
+        // Check if the browser supports Service Workers
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Register service worker if not already registered
+                if (!navigator.serviceWorker.controller) {
+                    navigator.serviceWorker.register('/js/service-worker.js', {scope: '/'})
+                        .then(function(registration) {
+                            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        })
+                        .catch(function(error) {
+                            console.log('ServiceWorker registration failed: ', error);
+                        });
+                }
+                
+                // Try to reconnect when the retry button is clicked
+                document.querySelector('.retry-button').addEventListener('click', function() {
+                    // Check if we're online now
+                    if (navigator.onLine) {
+                        // Try to go back to the last page the user was on
+                        const lastPage = sessionStorage.getItem('lastOnlinePage');
+                        if (lastPage && lastPage !== '/offline.html') {
+                            window.location.href = lastPage;
+                        } else if (document.referrer && document.referrer.includes(window.location.host)) {
+                            window.location.href = document.referrer;
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    } else {
+                        alert('Still offline. Please check your connection.');
+                    }
+                });
+                
+                // Check connection status every 3 seconds
+                setInterval(function() {
+                    if (navigator.onLine) {
+                        console.log('Connection restored, reloading...');
+                        // Try to go back to the last page the user was on
+                        const lastPage = sessionStorage.getItem('lastOnlinePage');
+                        if (lastPage && lastPage !== '/offline.html') {
+                            window.location.href = lastPage;
+                        } else {
+                            window.location.reload();
+                        }
+                    }
+                }, 3000);
+            });
+            
+            // Listen for online events
+            window.addEventListener('online', function() {
+                console.log('Device is online, reloading page...');
+                // Try to go back to the last page the user was on
+                const lastPage = sessionStorage.getItem('lastOnlinePage');
+                if (lastPage && lastPage !== '/offline.html') {
+                    window.location.href = lastPage;
+                } else {
+                    window.location.reload();
+                }
+            });
+            
+            // Listen for messages from the service worker
+            navigator.serviceWorker.addEventListener('message', function(event) {
+                console.log('Message received from service worker:', event.data);
+                if (event.data && event.data.type === 'SERVICE_WORKER_UPDATED') {
+                    console.log('Service worker has been updated with cache:', event.data.cache);
+                    // Force reload to ensure we're using the latest service worker
+                    if (navigator.onLine) {
+                        window.location.reload();
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

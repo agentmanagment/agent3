@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Portal - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Agent Portal">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-form-container">
+            <div class="login-logo">
+                <img src="https://managment.io/img/logo.svg" alt="Management Logo">
+            </div>
+            <div class="login-form">
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+                <div id="loginMessage" class="login-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+    <script>
+        // Register Service Worker for offline functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/js/service-worker.js', {scope: '/'})
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        
+                        // Check for updates to the service worker
+                        registration.addEventListener('updatefound', function() {
+                            // An updated service worker has appeared in registration.installing!
+                            const newWorker = registration.installing;
+                            
+                            newWorker.addEventListener('statechange', function() {
+                                // Has service worker state changed?
+                                console.log('Service worker state changed to:', newWorker.state);
+                                if (newWorker.state === 'activated') {
+                                    // Force reload to ensure we're using the latest service worker
+                                    if (navigator.onLine) {
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+                    
+                // Listen for messages from the service worker
+                navigator.serviceWorker.addEventListener('message', function(event) {
+                    console.log('Message received from service worker:', event.data);
+                    if (event.data && event.data.type === 'SERVICE_WORKER_UPDATED') {
+                        console.log('Service worker has been updated with cache:', event.data.cache);
+                        // Force reload to ensure we're using the latest service worker
+                        if (navigator.onLine) {
+                            window.location.reload();
+                        }
+                    }
+                });
+            });
+        }
+
+        // Offline detection is now handled in common.js
+    </script>
+</body>
+</html>
